@@ -135,7 +135,15 @@ Everything is:
 
 ---
 
-### 8. 📊 Progress Visualization
+### 8. 🌗 Light & Dark Mode
+
+- Fully supported themes adaptive to user preference
+- Smooth animated transition between modes
+- Accessible contrast variations
+
+---
+
+### 9. 📊 Progress Visualization
 
 Powered by **Recharts** with three chart types:
 
@@ -150,7 +158,7 @@ Plus:
 
 ---
 
-### 9. 🤖 AI Insights (Mock)
+### 10. 🤖 AI Insights (Mock)
 
 Pattern-based analysis of your journey:
 
@@ -276,7 +284,8 @@ src/
 │   ├── PracticeCard.tsx      # Practice display with progress & skip meter
 │   ├── ProgressBlocks.tsx    # Visual ●●●●○○ progress indicator
 │   ├── SkipMeter.tsx         # Gradient skip threshold bar
-│   └── StepIndicator.tsx     # Setup wizard step dots
+│   ├── StepIndicator.tsx     # Setup wizard step dots
+│   └── ThemeToggle.tsx       # Light/Dark mode switcher
 ├── pages/
 │   ├── Home.tsx              # Onboarding / landing page
 │   ├── Setup.tsx             # 4-step system creation wizard
