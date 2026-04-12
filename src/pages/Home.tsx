@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { useSystemStore } from '../store/systemStore';
+import ThemeToggle from '../components/ThemeToggle';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -18,6 +19,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-6">
+      {/* Theme toggle */}
+      <div className="fixed top-4 right-4 z-50">
+        <ThemeToggle />
+      </div>
+
       {/* Ambient background glow */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-accent-blue/2 blur-[120px]" />

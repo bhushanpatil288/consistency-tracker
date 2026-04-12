@@ -1,61 +1,72 @@
 @import "tailwindcss";
 
-/* @theme {
-  --color-bg-primary: #0a0a0f;
-  --color-bg-secondary: #12121a;
-  --color-bg-tertiary: #1a1a2e;
-  --color-bg-elevated: #22223a;
-  --color-accent-blue: #4a7dff;
-  --color-accent-blue-dim: #3a5fcc;
-  --color-accent-green: #5cb78a;
-  --color-accent-green-dim: #3d8a64;
-  --color-accent-amber: #d4a853;
-  --color-accent-purple: #8b7ec8;
-  --color-text-primary: #e8e8ed;
-  --color-text-secondary: #8888a0;
-  --color-text-muted: #55556a;
-  --color-border: #2a2a3e;
-  --color-border-light: #3a3a50;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-} */
-
+/* ── Theme tokens (reference CSS vars so both modes work) ────── */
 @theme {
-  /* Backgrounds */
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f6f7fb;
-  --color-bg-tertiary: #eef1f7;
-  --color-bg-elevated: #ffffff;
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-bg-elevated: var(--bg-elevated);
 
-  /* Accent colors (slightly more vivid for light mode) */
-  --color-accent-blue: #2563eb;
-  --color-accent-blue-dim: #1e4fd6;
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-blue-dim: var(--accent-blue-dim);
+  --color-accent-green: var(--accent-green);
+  --color-accent-green-dim: var(--accent-green-dim);
+  --color-accent-amber: var(--accent-amber);
+  --color-accent-purple: var(--accent-purple);
 
-  --color-accent-green: #2f9e6f;
-  --color-accent-green-dim: #237a56;
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
 
-  --color-accent-amber: #b7791f;
-  --color-accent-purple: #6b5fc7;
-
-  /* Text (increase contrast) */
-  --color-text-primary: #111827;
-  /* near gray-900 */
-  --color-text-secondary: #374151;
-  /* gray-700 */
-  --color-text-muted: #6b7280;
-  /* gray-500 */
-
-  /* Borders (more visible separation) */
-  --color-border: #e5e7eb;
-  /* gray-200 */
-  --color-border-light: #d1d5db;
-  /* gray-300 */
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
-/* * {
-  box-sizing: border-box;
-} */
+/* ── Light mode (default) ───────────────────────────────────── */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f6f7fb;
+  --bg-tertiary: #eef1f7;
+  --bg-elevated: #ffffff;
+
+  --accent-blue: #2563eb;
+  --accent-blue-dim: #1e4fd6;
+  --accent-green: #2f9e6f;
+  --accent-green-dim: #237a56;
+  --accent-amber: #b7791f;
+  --accent-purple: #6b5fc7;
+
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+
+  --border: #e5e7eb;
+  --border-light: #d1d5db;
+}
+
+/* ── Dark mode ──────────────────────────────────────────────── */
+.dark {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-tertiary: #1a1a2e;
+  --bg-elevated: #22223a;
+
+  --accent-blue: #4a7dff;
+  --accent-blue-dim: #3a5fcc;
+  --accent-green: #5cb78a;
+  --accent-green-dim: #3d8a64;
+  --accent-amber: #d4a853;
+  --accent-purple: #8b7ec8;
+
+  --text-primary: #e8e8ed;
+  --text-secondary: #8888a0;
+  --text-muted: #55556a;
+
+  --border: #2a2a3e;
+  --border-light: #3a3a50;
+}
 
 html {
   font-family: var(--font-sans);
@@ -67,6 +78,7 @@ body {
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #root {

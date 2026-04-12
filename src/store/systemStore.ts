@@ -35,6 +35,8 @@ export interface DayEntry {
   mode: string;
 }
 
+export type Theme = 'light' | 'dark';
+
 export interface SystemState {
   // Onboarding
   isOnboarded: boolean;
@@ -54,6 +56,9 @@ export interface SystemState {
 
   // Daily log
   dailyLog: Record<string, DayEntry>;
+
+  // Theme
+  theme: Theme;
 }
 
 export interface SystemActions {
@@ -86,6 +91,10 @@ export interface SystemActions {
   getActivePractices: () => Practice[];
   getChartData: () => { date: string; count: number; total: number }[];
   getCategoryDistribution: () => { name: string; value: number; color: string }[];
+
+  // Theme
+  toggleTheme: () => void;
+  setTheme: (theme: Theme) => void;
 
   // System
   exportData: () => string;
@@ -123,6 +132,13 @@ const defaultCategories: Category[] = [
   { id: 'study', name: 'Study', icon: 'BookOpen', color: '#d4a853' },
 ];
 
+// Helper to apply theme class to <html>
+const applyThemeClass = (theme: Theme) => {
+  if (typeof document !== 'undefined') {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }
+};
+
 const initialState: SystemState = {
   isOnboarded: false,
   setupStep: 0,
@@ -133,6 +149,7 @@ const initialState: SystemState = {
   categories: defaultCategories,
   practices: [],
   dailyLog: {},
+  theme: 'light',
 };
 
 // ─── Store ───────────────────────────────────────────────────────
@@ -216,6 +233,18 @@ export const useSystemStore = create<SystemState & SystemActions>()(
       },
 
       switchMode: (modeId) => set({ activeMode: modeId }),
+
+      // ── Theme ───────────────────────────────────────────────
+      toggleTheme: () => {
+        const next = get().theme === 'light' ? 'dark' : 'light';
+        applyThemeClass(next);
+        set({ theme: next });
+      },
+
+      setTheme: (theme) => {
+        applyThemeClass(theme);
+        set({ theme });
+      },
 
       // ── Computed ───────────────────────────────────────────
       getProgress: (practiceId) => {
@@ -357,6 +386,11 @@ export const useSystemStore = create<SystemState & SystemActions>()(
     }),
     {
       name: 'consistency-system',
+      onRehydrateStorage: () => (state) => {
+        if (state?.theme) {
+          applyThemeClass(state.theme);
+        }
+      },
     }
   )
 );

@@ -5,6 +5,7 @@ import { Sparkles } from 'lucide-react';
 import { useSystemStore } from '../store/systemStore';
 import PracticeCard from '../components/PracticeCard';
 import ModeSwitcher from '../components/ModeSwitcher';
+import ThemeToggle from '../components/ThemeToggle';
 
 const modeTips: Record<string, string[]> = {
   deep: [
@@ -70,6 +71,7 @@ export default function Dashboard() {
                 </p>
                 <p className="text-text-muted text-xs">today</p>
               </div>
+              <ThemeToggle />
               <div className="w-12 h-12 rounded-xl bg-bg-secondary border border-border flex items-center justify-center">
                 <Sparkles size={20} className="text-accent-blue" />
               </div>
