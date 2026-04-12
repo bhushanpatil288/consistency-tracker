@@ -20,14 +20,14 @@ export default function Home() {
     <div className="min-h-screen flex flex-col items-center justify-center px-6">
       {/* Ambient background glow */}
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-accent-blue/8 blur-[120px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-accent-blue/2 blur-[120px]" />
       </div>
 
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: 'easeOut' }}
-        className="relative text-center max-w-md flex flex-col items-center justify-center"
+        className="relative text-center max-w-md flex flex-col  items-center justify-center"
       >
         {/* icon */}
         <motion.div

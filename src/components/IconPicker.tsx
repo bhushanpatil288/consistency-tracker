@@ -52,7 +52,7 @@ export default function IconPicker({ selectedIcon, onSelect }: IconPickerProps) 
         className="flex items-center gap-2 px-3 py-2 rounded-lg bg-bg-tertiary border border-border hover:border-border-light transition-colors"
       >
         <SelectedIconComponent size={18} className="text-text-secondary" />
-        <span className="text-text-secondary text-sm">{selectedIcon}</span>
+        {/* <span className="text-text-secondary text-sm"></span> */}
       </button>
 
       <AnimatePresence>
@@ -84,11 +84,10 @@ export default function IconPicker({ selectedIcon, onSelect }: IconPickerProps) 
                       setIsOpen(false);
                       setSearch('');
                     }}
-                    className={`p-2 rounded-lg transition-colors ${
-                      selectedIcon === name
-                        ? 'bg-accent-blue/20 text-accent-blue'
-                        : 'hover:bg-bg-tertiary text-text-secondary'
-                    }`}
+                    className={`p-2 rounded-lg flex justify-center items-center transition-colors ${selectedIcon === name
+                      ? 'bg-accent-blue/20 text-accent-blue'
+                      : 'hover:bg-bg-tertiary text-text-secondary'
+                      }`}
                     title={name}
                   >
                     <Icon size={18} />

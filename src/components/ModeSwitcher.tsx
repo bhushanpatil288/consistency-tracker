@@ -16,16 +16,17 @@ export default function ModeSwitcher() {
         <button
           key={mode.id}
           onClick={() => switchMode(mode.id)}
-          className={`relative px-4 py-2 rounded-lg text-sm transition-colors duration-200 ${
-            activeMode === mode.id
-              ? 'text-text-primary'
-              : 'text-text-muted hover:text-text-secondary'
-          }`}
+          className={`relative px-4 py-2 rounded-lg text-sm transition-colors duration-200 ${activeMode === mode.id
+            ? 'text-text-primary'
+            : 'text-text-muted hover:text-text-secondary'
+            }`}
         >
           {activeMode === mode.id && (
             <motion.div
               layoutId="mode-indicator"
-              className={`absolute inset-0 rounded-lg ${modeColors[mode.id] || 'bg-accent-blue'} opacity-20`}
+              className={`absolute inset-0 rounded-lg ${modeColors[mode.id] || 'bg-accent-blue'}`}
+              style={{ opacity: 0.2 }}
+              initial={false}
               transition={{ type: 'spring', stiffness: 400, damping: 30 }}
             />
           )}
