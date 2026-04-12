@@ -4,6 +4,26 @@
 
 ---
 
+## 📸 Interface Preview
+
+<div align="center">
+  <img src="./public/assets/dashboard-dark.png" width="48%" alt="Dashboard (Dark Mode)" />
+  <img src="./public/assets/dashboard-light.png" width="48%" alt="Dashboard (Light Mode)" />
+  <br />
+  <em><strong>Daily Dashboard:</strong> Track your practices in both Dark and Light modes. Features seamless theme switching, a supportive completion interface, and adaptive life modes (Deep, Busy, Fallback) without stress or streaks.</em>
+</div>
+
+<br />
+
+<div align="center">
+  <img src="./public/assets/insights-reflections.png" width="48%" alt="Insights - AI Reflections" />
+  <img src="./public/assets/insights-patterns.png" width="48%" alt="Insights - Patterns & Charts" />
+  <br />
+  <em><strong>Journey Insights:</strong> Receive AI-like reflections that focus on identity-building rather than raw metrics, paired with Recharts-powered visualizations showing your consistency over time and category balance.</em>
+</div>
+
+---
+
 ## 🚀 Overview
 
 This project is a **Consistency System**, designed to help users stay consistent in life across different conditions — whether they are in peak focus, busy with work, or going through difficult times.
